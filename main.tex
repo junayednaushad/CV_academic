@@ -1,0 +1,245 @@
+% SELF-CONTAINED CV TEMPLATE -- compile with pdfLaTeX.
+% The candidate, roles, dates, paper titles and achievements are illustrative.
+% Replace every example claim, not only bracketed fields, before submitting.
+% No custom class, external style file, image, bibliography or font download
+% is required. Use 11pt or 12pt here; use a4paper or letterpaper as appropriate.
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathptmx} % Portable Times-style text.
+\usepackage[left=1.8cm,right=1.8cm,top=1.65cm,bottom=1.65cm,
+            footskip=0.75cm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{needspace}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+% Improve copying and text extraction from the compiled PDF.
+\input{glyphtounicode}
+\pdfgentounicode=1
+
+% ------------------- EDIT YOUR DETAILS HERE -------------------
+\newcommand{\CandidateName}{Junayed Naushad}
+% \newcommand{\ResearchTagline}{Machine learning and computer vision for medical imaging}
+\newcommand{\Location}{Oxford, UK}
+\newcommand{\EmailAddress}{junayed.naushad@st-annes.ox.ac.uk}
+\newcommand{\Telephone}{+447387906077}
+% Replace these example.com destinations with your actual URLs.
+% \newcommand{\WebsiteURL}{https://example.com}
+\newcommand{\GitHubURL}{https://github.com/junayednaushad}
+\newcommand{\ScholarURL}{https://scholar.google.com/citations?user=0JITPs4AAAAJ&hl=en}
+
+% Keep the notice while editing. Change to \showexamplenotefalse only after
+% every example claim has been replaced with your own verified information.
+\newif\ifshowexamplenote
+\showexamplenotefalse
+
+% These page breaks reproduce the sample's 3-page layout. Change to
+% \manualpagebreaksfalse to let LaTeX paginate naturally after your edits.
+\newif\ifmanualpagebreaks
+\manualpagebreakstrue
+
+\hypersetup{
+  pdftitle={Academic CV},
+  pdfauthor={\CandidateName},
+  pdfsubject={Machine learning and medical imaging research CV},
+  pdfkeywords={machine learning, computer vision, medical imaging, research}
+}
+
+% --------------------- LAYOUT AND COMMANDS ---------------------
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\linespread{1.04}
+% Full-width horizontal rules beneath main category headings.
+\titleformat{\section}{\large\bfseries}{}{0pt}{}[{\vspace{2pt}\titlerule[0.5pt]}]
+\titlespacing*{\section}{0pt}{11pt}{5pt}
+\setlist[itemize]{leftmargin=1.1em,label=\textbullet,
+                  itemsep=3.5pt,topsep=2pt,parsep=0pt,partopsep=0pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancyfoot[L]{\footnotesize\CandidateName
+  \ifshowexamplenote\quad
+  |\quad Illustrative example\fi
+  }
+\fancyfoot[R]{\footnotesize\thepage}
+
+\newcommand{\cvheader}{%
+  {\fontsize{25}{29}\selectfont\bfseries\CandidateName\par}
+  \vspace{1pt}
+  {\normalsize\ResearchTagline\par}
+  {\small\Location\enspace|\enspace
+    \href{mailto:\EmailAddress}{\EmailAddress}\enspace|\enspace\Telephone\par}
+  {
+  % \small\href{\WebsiteURL}{Website}\enspace|
+  % \enspace
+    \href{\ScholarURL}{Google Scholar}\enspace|\enspace
+    \href{\GitHubURL}{GitHub}\par}
+  \ifshowexamplenote
+    {\footnotesize ILLUSTRATIVE EXAMPLE\enspace|\enspace Fictional candidate.
+    Replace all details and bracketed fields.\par}
+  \fi
+  \vspace{1pt}
+}
+
+\newcommand{\cvsection}[1]{\Needspace{4\baselineskip}\section*{#1}}
+\newcommand{\cvsubsection}[1]{%
+  \Needspace{3\baselineskip}\vspace{4pt}\textbf{#1}\par\nopagebreak[4]}
+% Arguments: role or qualification, dates, institution or context.
+% Dates are plain text, so a long title can be shortened without editing a table.
+\newcommand{\cvrole}[3]{%
+  \Needspace{4\baselineskip}\vspace{3pt}%
+  \textbf{#1}\hfill\textbf{#2}\par\nopagebreak[4]
+  #3\par\nopagebreak[4]
+}
+\newcommand{\cvpagebreak}{\ifmanualpagebreaks\clearpage\fi}
+
+% If your circumstances require a longer CV, add content rather than shrinking
+% the font. Remove irrelevant sections; the sample lengths are not requirements.
+% For links elsewhere use \href{https://actual-address}{Paper} or \url{...}.
+% Escape LaTeX special characters in prose, e.g. 10\%, R\&D and model\_name.
+\begin{document}
+\raggedright
+\cvheader
+
+\cvsection{Research profile}
+
+Final-year doctoral researcher developing safe and transparent machine learning for medical image analysis. Research focuses on failure detection/selective classification under distribution shift and developing interpretable, multimodal models with applications in dermatology.
+
+% Replace all qualifications and dates. Delete degrees you do not hold.
+% Thesis submission, viva and degree award are different milestones.
+
+\cvsection{Education}
+
+\cvrole{DPhil in Computer Science}{Oct 2022 - present}{University of Oxford, UK}
+
+Thesis submission expected June 2027. Supervisors: Irina Voiculescu, Seth Flaxman.
+
+\textit{Thesis: Trustworthy Machine Learning for Medical Imaging}
+
+\cvrole{MS in Computer Science}{Sep 2020 - Jun 2022}{University of California, Irvine, USA}
+
+Dissertation: Self-Supervised Contrastive Learning for Multi-Organ Segmentation
+
+\cvrole{BS in Computer Engineering}{Sep 2016 - Jun 2020}{University of California, Santa Barbara, USA}
+
+\cvsection{Research experience}
+
+\cvrole{Doctoral Researcher}{Oct 2022 - present}{Department of Computer Science, University of Oxford}
+
+\begin{itemize}
+  \item Designed a selective classification benchmark for realistic evaluation of dermatology models and confidence scoring functions under clinically relevant distribution shifts
+  \item Developed a multimodal pretraining strategy for dermatology resulting in a VLM with SOTA zero-shot concept detection and zero-shot diagnosis
+  \item Designed an automated interpretability framework for concept discovery in vision foundation models
+  \item Collaborated on the development of a self-supervised foundation model for predicting health outcomes and generalized disease diagnosis using wearable accelerometer data
+\end{itemize}
+
+\cvrole{Research Intern}{Jun 2023 - Sep 2023}{Disney Research Studios}
+
+\begin{itemize}
+  \item Worked on the Deep Video Enhancement Toolbox for film restoration
+  \item Researched and implemented methods for blind super-resolution, denoising, and deinterlacing
+\end{itemize}
+
+\cvrole{Machine Learning Intern}{Jun 2022 - Aug 2022}{StudioLAB, Walt Disney Studios}
+
+\begin{itemize}
+  \item Worked on content delivery optimization, specifically quality control automation
+  \item Developed a model to automate detection of anomalies (e.g., low contrast) across different film formats
+\end{itemize}
+
+\cvpagebreak
+
+\cvrole{Data Science Intern}{Jun 2021 - Jun 2022}{DNAnexus}
+
+\begin{itemize}
+  \item Prototyped ML projects using large-scale cardiac MRI, ECG, and accelerometer data from UK Biobank
+  \item Collaborated with other researchers on the UK Biobank Research Analysis Platform
+\end{itemize}
+
+\cvrole{Graduate Research Assistant}{Jun 2020 - Aug 2022}{Xie Lab, University of California, Irvine}
+
+\begin{itemize}
+  \item Implemented a self-supervised learning framework that combines global and local region contrast for pretraining segmentation models on unlabeled CT/MR datasets
+  \item Collaborated with other lab members to build a multistage 3D CNN that placed 1st for classification and 5th for detection at the MICCAI 2020 RibFrac Challenge
+\end{itemize}
+
+% Optional manual page break; controlled by \manualpagebreakstrue above.
+% \cvpagebreak
+
+\cvsection{Publications}
+
+% Replace every paper title, author list, venue, year and URL below.
+% Preserve your true authorship position; bold only your own name.
+% Keep publication statuses accurate. Do not count a preprint and its
+% accepted version as two separate outputs.
+
+\cvsubsection{Published}
+
+\textbf{1. J. Naushad}, I. Voiculescu. "Super-TrustScore: Reliable Failure Detection for Automated Skin Lesion Diagnosis." \textit{International Symposium on Biomedical Imaging (ISBI)}, 2024
+
+\textbf{2.} X. Yan, \textbf{J. Naushad}, C. You, H. Tang, S. Sun, K. Han, H. Ma, J. Duncan, X. Xie. "Localized Region Contrast for Enhancing Self-Supervised Learning in Medical Image Segmentation." \textit{Medical Image Computing and Computer Assisted Intervention (MICCAI)}, 2023 
+
+\textbf{3.} X. Yan, \textbf{J. Naushad}, S. Sun, K. Han, H. Tang, D. Kong, H. Ma, C. You, X. Xie. "Representation Recovering for Self-Supervised Pre-Training on Medical Images." \textit{The Winter Conference on Applications of Computer Vision (WACV)}, 2023
+
+\cvsubsection{Under Review}
+
+\textbf{1. J. Naushad}, S. Flaxman, I. Voiculescu. "DermSC: A Holistic Selective Classification Benchmark for Dermatology." 
+
+\textbf{2. J. Naushad}, S. Flaxman, I. Voiculescu. "Alleviating the Performance Bottlenecks in Concept Bottleneck Models."
+
+\textbf{3.} Y. Wang et al. "Learning Human Health and Diseases from 24-hour Wrist Movement." \\
+J. Naushad: 7th of 25 authors.
+
+\cvsection{Teaching and supervision}
+
+\cvrole{Teaching Assistant}{Oct 2022 - present}{Department of Computer Science, University of Oxford}
+
+\begin{itemize}
+  \item Led practical/lab sessions for undergraduate modules: Machine Learning, Design and Analysis of Algorithms, Artificial Intelligence, Functional Programming, Imperative Programming
+\end{itemize}
+
+\cvrole{Research Project Mentor}{Jul 2026 - Aug 2026}{University of Oxford}
+
+\begin{itemize}
+  \item Designed a project on bias and fairness in machine learning for dermatology as part of the UNIQ+ program
+  \item Supervised two visiting undergraduate students by helping them identify specific research questions, define experiments, and present their findings  
+\end{itemize}
+
+% \cvsection{Selected talks and presentations}
+
+% [Year]  Reliable prediction for medical imaging. [Seminar or event], [Location]. Invited talk, if applicable.
+
+% [Year]  Evaluating selective prediction under distribution shift. [Conference], [Location]. [Oral presentation or poster].
+
+\cvsection{Academic service}
+
+% Include only completed or confirmed reviewing roles.
+Reviewer: ICCV (2023), ECCV (2024, 2026), CVPR (2025), ISBI (2024, 2025, 2026).
+
+Organizer: Oxford Computer Science Conference (2023, 2024).
+
+% \cvsection{Technical skills}
+
+% \textbf{Programming languages:} Python, C, C++, MATLAB, Java \\
+% \textbf{ML Libraries:} PyTorch, JAX, Hugging Face, scikit-learn, OpenCV, pandas, Weights \& Biases  \\
+% \textbf{Research computing}: Linux, Git, SLURM, Docker
+
+% \cvsection{Referees}
+
+% % Include referees only if appropriate for the application. They may be
+% % collected separately. Obtain their agreement before listing details.
+
+% [Name and title]  |  Doctoral supervisor\\{}
+% [Department, institution]  |  [Institutional email]
+
+% [Name and title]  |  Research collaborator or other suitable referee\\{}
+% [Department, institution]  |  [Institutional email]
+
+\end{document}
